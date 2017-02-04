@@ -1,6 +1,7 @@
 # Sentence Generator Service
 ## API documentation:
-- readSentenceList()
+- readSentenceList():
+test
 - readSentence(long sentenceId)
 - createSentence(Sentence sentence)
 - deleteSentence(long sentenceId)
