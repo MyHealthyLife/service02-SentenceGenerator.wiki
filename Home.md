@@ -4,7 +4,6 @@
 - readSentence(long sentenceId)
 - createSentence(Sentence sentence)
 - deleteSentence(long sentenceId)
-- deleteFood(long foodId)
 - updateSentence(Sentence sentence)
 - readRandomSentence()
 - readRandomSentenceByType(String sentenceType)
