@@ -1,14 +1,25 @@
 # Sentence Generator Service
 ## API documentation:
 - readSentenceList():
-test
-- readSentence(long sentenceId)
-- createSentence(Sentence sentence)
-- deleteSentence(long sentenceId)
-- updateSentence(Sentence sentence)
-- readRandomSentence()
-- readRandomSentenceByType(String sentenceType)
-- readSentenceTypeList()
-- createSentenceType(String typeName)
-- setSentenceType(long sentenceId, long typeId)
-- deleteSentenceType(long typeId)
+This method returns a SentenceList object containing a list of all the sentences present in the database.
+It does not require any input parameter.
+- readSentence(long sentenceId):
+Given as input the identifier of the sentence, it returns a Sentence object containing the data of that particular sentence present in the database.
+- createSentence(Sentence sentence):
+Given as input a Sentence object, it creates a similar object in the database with the data provided by the requester. It will eventually return the Sentence object just created.
+- deleteSentence(long sentenceId):
+Given the identifier of a sentence, it deletes the Sentence object in the database associated with that particular identifier. It will eventually return the identifier of the object just deleted.
+- updateSentence(Sentence sentence):
+Given as input a Sentence object provided by the requester, tries to update the related sentence in the database. It will eventually return the same Sentence object (just updated)
+- readRandomSentence():
+This method returns a random sentence within all the ones present in the database. 
+- readRandomSentenceByType(String sentenceType):
+Given as input the string representation of the type of the sentence it performs a random filtered search and finally returns the randomly selected Sentence object.
+- readSentenceTypeList():
+It performs a simple query in the database to fetch all the available types already inserted. The list of types will eventually be returned to the client.
+- createSentenceType(String typeName):
+Given as input the string representation of the type of the sentence it creates a SentenceType object in the database. This object will eventually be returned to the client.
+- setSentenceType(long sentenceId, long typeId):
+Given as input the identifier of the Sentence object and the identifier of the SentenceType object it sets the type to that particular sentence. The Sentence object that will be updated will eventually be returned to the client.
+- deleteSentenceType(long typeId):
+Given as input the identifier of the SentenceType object it will perform a deletion operation in the database to delete that particular type. It will eventually return the identifier of the object just deleted.
