@@ -6,7 +6,7 @@ Look at: [https://service02-sentencegenerator.herokuapp.com/ws/sentences](https:
 
 ## API documentation:
 - readSentenceList():
-This method returns a SentenceList object containing a list of all the sentences present in the database.
+This method returns a [SentenceList](#sentenceList) object containing a list of all the sentences present in the database.
 
 ***
 
