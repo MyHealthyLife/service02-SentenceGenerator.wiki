@@ -19,20 +19,68 @@ Given as input the identifier of the sentence, it returns a Sentence object cont
 ***
 
 - createSentence(Sentence **sentence**):
-Given as input a Sentence object, it creates a similar object in the database with the data provided by the requester. It will eventually return the Sentence object just created.
+This method creates a Sentence object in the database with the data provided by the requester. It will eventually return the Sentence object just created.
+
+*Input parameters*:
+- **sentence**: The Sentence object the remote user wants to store in the database
+
+***
+
 - deleteSentence(long **sentenceId**):
-Given the identifier of a sentence, it deletes the Sentence object in the database associated with that particular identifier. It will eventually return the identifier of the object just deleted.
+This method deletes the Sentence object in the database associated with that particular identifier. It will eventually return the identifier of the object just deleted.
+
+*Input parameters*:
+- **sentenceId**: The identifier of the Sentence object the remote user wants to delete from the database
+
+***
+
 - updateSentence(Sentence **sentence**):
 Given as input a Sentence object provided by the requester, tries to update the related sentence in the database. It will eventually return the same Sentence object (just updated)
+
+*Input parameters*:
+- **sentence**: The stored Sentence object the remote user wants to update in the database
+
+***
+
 - readRandomSentence():
 This method returns a random sentence within all the ones present in the database. 
+It does not require any input parameter.
+
+***
+
 - readRandomSentenceByType(String **sentenceType**):
 Given as input the string representation of the type of the sentence it performs a random filtered search and finally returns the randomly selected Sentence object.
+
+*Input parameters*:
+- **sentenceType**: The type of sentence the user wants to use to filter the random selection
+
+***
+
 - readSentenceTypeList():
 It performs a simple query in the database to fetch all the available types already inserted. The list of types will eventually be returned to the client.
+It does not require any input parameter.
+
+***
+
 - createSentenceType(String **typeName**):
 Given as input the string representation of the type of the sentence it creates a SentenceType object in the database. This object will eventually be returned to the client.
+
+*Input parameters*:
+- **typeName**: A string representation of the name of the type the user wants to create
+
+***
+
 - setSentenceType(long **sentenceId**, long **typeId**):
 Given as input the identifier of the Sentence object and the identifier of the SentenceType object it sets the type to that particular sentence. The Sentence object that will be updated will eventually be returned to the client.
+
+*Input parameters*:
+- **sentenceId**: The identifier of the Sentence object the remote user wants to assign an existing type
+- **typeId**: The identifier of the SentenceType object the remote user wants to assign to an existing sentence
+
+***
+
 - deleteSentenceType(long **typeId**):
 Given as input the identifier of the SentenceType object it will perform a deletion operation in the database to delete that particular type. It will eventually return the identifier of the object just deleted.
+
+*Input parameters*:
+- **typeId**: The identifier of the type the user wants to delete from the database
