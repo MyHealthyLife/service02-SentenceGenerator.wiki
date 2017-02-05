@@ -8,11 +8,15 @@ Look at: [https://service02-sentencegenerator.herokuapp.com/ws/sentences](https:
 - readSentenceList():
 This method returns a SentenceList object containing a list of all the sentences present in the database.
 
+***
+
 - readSentence(long **sentenceId**):
 Given as input the identifier of the sentence, it returns a Sentence object containing the data of that particular sentence present in the database.
 
 *Input parameters*:
 - **sentenceId**: the identifier of the sentence that needs to be retrieved.
+
+***
 
 - createSentence(Sentence **sentence**):
 Given as input a Sentence object, it creates a similar object in the database with the data provided by the requester. It will eventually return the Sentence object just created.
