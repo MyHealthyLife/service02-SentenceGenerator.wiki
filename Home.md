@@ -63,6 +63,16 @@ Given as input the string representation of the type of the sentence it performs
 
 ***
 
+- readRandomSentenceByTypeAndTrend(String **sentenceType**, Boolean **motive**):
+
+Given as input the string representation of the type of the sentence and a boolean parameter that specifies if the trend should be positive or not it performs a random filtered search and finally returns the randomly selected [Sentence](#sentence) object.
+
+*Input parameters*:
+- **sentenceType**: The type of sentence the user wants to use to filter the random selection
+- **motive**: The trend that influences the sentence text (true if positive trend)
+
+***
+
 - readSentenceTypeList():
 
 It performs a simple query in the database to fetch all the available [SentenceType](#sentencetype) objects already inserted. The list of types will eventually be returned to the client.
