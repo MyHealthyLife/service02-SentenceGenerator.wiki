@@ -177,4 +177,44 @@ This object is defined by the following XML schema:
 </xs:schema>
 
 ```
+***
+
+- <a name="sentence_list"></a> **SentenceList**
+
+This object contains a list of [Sentence](#sentence "") objects and it is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.sentencegenerator.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0">
+
+  <xs:element name="sentences" type="sentenceList"/>
+  <xs:element name="sentenceList" type="sentenceList"/>
+
+
+  <xs:complexType name="sentence">
+    <xs:sequence>
+      <xs:element name="idSentence" type="xs:long" minOccurs="0"/>
+      <xs:element name="text" type="xs:string" minOccurs="0"/>
+      <xs:element name="url" type="xs:string" minOccurs="0"/>
+      <xs:element name="sentenceType" type="sentenceType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="sentenceType">
+    <xs:sequence>
+      <xs:element name="idSentenceType" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="motive" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="privateType" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="sentenceList">
+    <xs:sequence>
+      <xs:element name="sentence" type="sentence" nillable="true" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+```
 
