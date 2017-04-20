@@ -1,4 +1,4 @@
-# Sentence Generator Service
+﻿# Sentence Generator Service
 
 This service provides some useful tools to retrieve motivational sentences to stimulate the user to make some specific activities or reach his/her goals. Every sentence has a type, so to organize them in the service set. For instance, the service can be used from the upper layers to provide a motivational phrase, in order to stimulate the user to reach a specific number of steps during the day. This service exposes a series of methods to read and update the sentences (and their types) through a *SOAP* interface.
 
@@ -108,7 +108,7 @@ Given as input the identifier of the [SentenceType](#sentencetype) object it wil
 
 ***
 
-##Object description:
+## Object description:
 
 - <a name="sentence"></a>**Sentence**:
 
@@ -119,6 +119,36 @@ This object represent a single sentence and contains:
 - the URL for the image related to that sentence;
 - the [SentenceType](#sentencetype) reference for the type related to the sentence;
 
+The *Sentence* object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.sentencegenerator.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" >
+
+  <xs:element name="sentence" type="sentence"/>
+  <xs:element name="sentenceType" type="sentenceType"/>
+
+  <xs:complexType name="sentence">
+    <xs:sequence>
+      <xs:element name="idSentence" type="xs:long" minOccurs="0"/>
+      <xs:element name="text" type="xs:string" minOccurs="0"/>
+      <xs:element name="url" type="xs:string" minOccurs="0"/>
+      <xs:element name="sentenceType" type="sentenceType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="sentenceType">
+    <xs:sequence>
+      <xs:element name="idSentenceType" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="motive" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="privateType" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+```
+
 ***
 
 - <a name="sentencetype"></a>**SentenceType**:
@@ -127,4 +157,24 @@ This object represents the type related to a sentence and contains:
 
 - the id (identifier) of the type;
 - the name of the type;
+
+This object is defined by the following XML schema:
+
+```xml
+<xs:schema xmlns:tns="http://soap.sentencegenerator.myhealthylife/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" >
+
+  <xs:element name="sentenceType" type="sentenceType"/>
+
+  <xs:complexType name="sentenceType">
+    <xs:sequence>
+      <xs:element name="idSentenceType" type="xs:long" minOccurs="0"/>
+      <xs:element name="name" type="xs:string" minOccurs="0"/>
+      <xs:element name="motive" type="xs:boolean" minOccurs="0"/>
+      <xs:element name="privateType" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+```
 
